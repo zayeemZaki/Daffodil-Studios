@@ -50,6 +50,30 @@
           Where stories come to life through the art of cinema. We create compelling narratives
           that inspire, entertain, and connect audiences across the globe.
         </p>
+        <!-- Annual Report 2026 Highlight -->
+        <div class="mb-6 opacity-0 fade-in-delay px-4" style="animation-delay: 2.3s;">
+          <a
+            :href="reportUrl"
+            aria-haspopup="dialog"
+            class="inline-flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-2.5 rounded-full bg-[#171308]/95 hover:bg-[#241D0B] border border-brand-yellow/75 hover:border-brand-yellow backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.75),0_0_24px_rgba(253,185,19,0.28)] hover:shadow-[0_10px_32px_rgba(0,0,0,0.8),0_0_36px_rgba(253,185,19,0.45)] transition-all duration-300 transform hover:scale-[1.03] group min-h-[44px]"
+            @click.prevent="openReport"
+          >
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-yellow px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-950 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-gray-950 animate-pulse" aria-hidden="true"></span>
+              2026
+            </span>
+            <span class="text-xs sm:text-sm font-bold tracking-wide text-white">
+              Annual Report
+            </span>
+            <span class="text-white/35" aria-hidden="true">·</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand-yellow group-hover:text-brand-yellow-light transition-colors">
+              Read Report
+            </span>
+            <svg class="w-4 h-4 text-brand-yellow transition-transform duration-300 group-hover:translate-x-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
         <div class="flex flex-col sm:flex-row gap-3 sm:space-x-3 justify-center opacity-0 fade-in-delay-2 px-4">
           <UiActionButton
             to="/movies"
@@ -325,6 +349,7 @@ import heroPoster from '@/assets/images/pages/home/movie-poster.jpg'
 
 const watermelonUrl = 'https://www.watermelonplus.com/saffron-kingdom'
 
+const { reportUrl, openReport } = useAnnualReport()
 const { scrollProgress } = useScrollProgress()
 
 const heroVideo = ref<HTMLVideoElement | null>(null)

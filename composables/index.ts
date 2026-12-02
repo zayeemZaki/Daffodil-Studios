@@ -52,3 +52,24 @@ export const useSectionAnimations = () => {
 
   onUnmounted(() => observer?.disconnect())
 }
+
+export const ANNUAL_REPORT_URL = '/reports/annual-report-2026.pdf'
+
+export const useAnnualReport = () => {
+  const isReportOpen = useState('annual-report-open', () => false)
+
+  const openReport = () => {
+    isReportOpen.value = true
+  }
+
+  const closeReport = () => {
+    isReportOpen.value = false
+  }
+
+  return {
+    reportUrl: ANNUAL_REPORT_URL,
+    isReportOpen,
+    openReport,
+    closeReport
+  }
+}
